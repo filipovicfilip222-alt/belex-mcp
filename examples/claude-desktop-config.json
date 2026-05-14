@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "belex": {
+      "command": "npx",
+      "args": ["-y", "belex-mcp"]
+    }
+  }
+}

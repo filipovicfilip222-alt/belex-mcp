@@ -1,0 +1,77 @@
+{
+  "name": "belex-mcp",
+  "version": "0.1.0",
+  "description": "MCP server exposing Belgrade Stock Exchange (Belex) and National Bank of Serbia (NBS) data as tools for LLM clients.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Filip Filipovic",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/filipovicfilip222-alt/belex-mcp.git"
+  },
+  "homepage": "https://github.com/filipovicfilip222-alt/belex-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/filipovicfilip222-alt/belex-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "belex",
+    "nbs",
+    "serbia",
+    "finance",
+    "claude"
+  ],
+  "bin": {
+    "belex-mcp": "dist/index.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:integration": "cross-env RUN_INTEGRATION=1 vitest run tests/integration",
+    "prepublishOnly": "npm run typecheck && npm run test && npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "cheerio": "^1.0.0",
+    "lru-cache": "^11.0.2",
+    "undici": "^6.21.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.6",
+    "cross-env": "^7.0.3",
+    "eslint": "^9.15.0",
+    "prettier": "^3.3.3",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "typescript-eslint": "^8.15.0",
+    "vitest": "^2.1.5"
+  }
+}
