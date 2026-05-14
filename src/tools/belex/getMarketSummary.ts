@@ -4,7 +4,7 @@
 
 import { z } from 'zod';
 import * as belex from '../../clients/belexClient.js';
-import { MarketSummary } from '../../schemas/belex.js';
+import type { MarketSummary } from '../../schemas/belex.js';
 import { TTL, cacheKey, type MemoCache } from '../../lib/cache.js';
 import { toToolError } from '../../lib/errors.js';
 

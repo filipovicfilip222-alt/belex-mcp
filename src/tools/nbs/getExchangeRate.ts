@@ -2,7 +2,7 @@
  * Tool: `nbs_get_exchange_rate` — official mid/buy/sell rate against RSD.
  */
 
-import { z } from 'zod';
+import type { z } from 'zod';
 import { ExchangeRateInput, type ExchangeRate } from '../../schemas/nbs.js';
 import * as nbs from '../../clients/nbsClient.js';
 import { TTL, cacheKey, type MemoCache } from '../../lib/cache.js';

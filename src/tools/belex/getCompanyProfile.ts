@@ -2,7 +2,7 @@
  * Tool: `belex_get_company_profile` — single-symbol profile.
  */
 
-import { z } from 'zod';
+import type { z } from 'zod';
 import { SymbolInput, type CompanyProfile } from '../../schemas/belex.js';
 import * as belex from '../../clients/belexClient.js';
 import { TTL, cacheKey, type MemoCache } from '../../lib/cache.js';

@@ -2,7 +2,7 @@
  * Tool: `belex_get_quote` — latest quote for a single symbol.
  */
 
-import { z } from 'zod';
+import type { z } from 'zod';
 import { SymbolInput, type Quote } from '../../schemas/belex.js';
 import * as belex from '../../clients/belexClient.js';
 import { TTL, cacheKey, type MemoCache } from '../../lib/cache.js';

@@ -2,7 +2,7 @@
  * Tool: `nbs_get_inflation` — CPI year-on-year and month-on-month.
  */
 
-import { z } from 'zod';
+import type { z } from 'zod';
 import { InflationInput, type Inflation } from '../../schemas/nbs.js';
 import * as nbs from '../../clients/nbsClient.js';
 import { TTL, cacheKey, type MemoCache } from '../../lib/cache.js';

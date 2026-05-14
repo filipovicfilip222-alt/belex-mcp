@@ -10,7 +10,7 @@
  * payload rather than a generic transport failure.
  */
 
-import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import type { MemoCache } from './lib/cache.js';
 import { isToolError } from './lib/errors.js';
 

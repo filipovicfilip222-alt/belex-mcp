@@ -38,3 +38,15 @@ logs/
 
 # Local cache snapshots (we may dump fixtures here during dev — promote to fixtures/ before commit)
 .scratch/
+
+# Debug/investigation scratch files
+_*.html
+_*.json
+listing_page.html
+belex-mcp-project-docs.md
+
+# Vitest temp files
+vitest.config.ts.timestamp-*.mjs
+
+# Claude local settings
+.claude/

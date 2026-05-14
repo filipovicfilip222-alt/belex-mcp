@@ -4,7 +4,7 @@
 
 import { z } from 'zod';
 import * as nbs from '../../clients/nbsClient.js';
-import { Currency } from '../../schemas/nbs.js';
+import type { Currency } from '../../schemas/nbs.js';
 import { TTL, cacheKey, type MemoCache } from '../../lib/cache.js';
 import { toToolError } from '../../lib/errors.js';
 

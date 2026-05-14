@@ -29,7 +29,7 @@ async function main(): Promise<void> {
 main().catch((err) => {
   // Failures during startup should be visible on stderr; stdout is reserved
   // for the MCP transport.
-  // eslint-disable-next-line no-console
+   
   console.error('belex-mcp: fatal startup error', err);
   process.exit(1);
 });

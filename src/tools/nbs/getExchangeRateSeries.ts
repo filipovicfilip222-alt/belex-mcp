@@ -2,7 +2,7 @@
  * Tool: `nbs_get_exchange_rate_series` — daily mid-rates across a range.
  */
 
-import { z } from 'zod';
+import type { z } from 'zod';
 import { ExchangeRateSeriesInput, type ExchangeRateSeriesPoint } from '../../schemas/nbs.js';
 import * as nbs from '../../clients/nbsClient.js';
 import { TTL, cacheKey, type MemoCache } from '../../lib/cache.js';

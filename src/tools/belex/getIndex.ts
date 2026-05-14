@@ -2,7 +2,7 @@
  * Tool: `belex_get_index` — current value of BELEX15 or BELEXLINE.
  */
 
-import { z } from 'zod';
+import type { z } from 'zod';
 import { IndexInput, type IndexSnapshot } from '../../schemas/belex.js';
 import * as belex from '../../clients/belexClient.js';
 import { TTL, cacheKey, type MemoCache } from '../../lib/cache.js';

@@ -2,7 +2,7 @@
  * Tool: `belex_list_companies` — list instruments listed on Belex.
  */
 
-import { z } from 'zod';
+import type { z } from 'zod';
 import { ListCompaniesInput, type CompanyListItem } from '../../schemas/belex.js';
 import * as belex from '../../clients/belexClient.js';
 import { TTL, cacheKey, type MemoCache } from '../../lib/cache.js';

@@ -2,7 +2,7 @@
  * Tool: `belex_get_historical_prices` — OHLCV bars for a date range.
  */
 
-import { z } from 'zod';
+import type { z } from 'zod';
 import { HistoricalPricesInput, type HistoricalBar } from '../../schemas/belex.js';
 import * as belex from '../../clients/belexClient.js';
 import { TTL, cacheKey, type MemoCache } from '../../lib/cache.js';

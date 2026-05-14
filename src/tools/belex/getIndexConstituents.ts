@@ -2,7 +2,7 @@
  * Tool: `belex_get_index_constituents` — instruments composing an index.
  */
 
-import { z } from 'zod';
+import type { z } from 'zod';
 import { IndexInput, type IndexConstituent } from '../../schemas/belex.js';
 import * as belex from '../../clients/belexClient.js';
 import { TTL, cacheKey, type MemoCache } from '../../lib/cache.js';

@@ -104,7 +104,7 @@ export function parsePercent(raw: string | undefined | null): number | null {
 
 function normalizeDate(raw: string): string | null {
   if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
-  const m = /^(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{4})/.exec(raw);
+  const m = /^(\d{1,2})[./-](\d{1,2})[./-](\d{4})/.exec(raw);
   if (m && m[1] && m[2] && m[3]) {
     const d = m[1].padStart(2, '0');
     const mo = m[2].padStart(2, '0');

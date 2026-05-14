@@ -2,7 +2,7 @@
  * Tool: `nbs_get_reference_rate` — NBS reference (key policy) rate.
  */
 
-import { z } from 'zod';
+import type { z } from 'zod';
 import { ReferenceRateInput, type ReferenceRate } from '../../schemas/nbs.js';
 import * as nbs from '../../clients/nbsClient.js';
 import { TTL, cacheKey, type MemoCache } from '../../lib/cache.js';
