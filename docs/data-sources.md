@@ -71,7 +71,7 @@ Independent of which sources we end up using:
 
 - One outbound request per second per host, max. Implemented in
   `src/lib/http.ts` as a per-host token bucket.
-- `User-Agent: belex-mcp/<version> (+https://github.com/filipovicfilip222-alt/belex-mcp)`.
+- `User-Agent: belex-mcp/<version> (+https://github.com/filipovicfilip222/belex-mcp)`.
 - Exponential backoff with full jitter on `5xx` / `429`.
 - No concurrent fetches against the same path.
 - Cache TTLs (see §4.2 of the project docs): quotes 60s, indices 60s,

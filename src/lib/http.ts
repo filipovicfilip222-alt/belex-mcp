@@ -15,8 +15,8 @@
 import { request, type Dispatcher } from 'undici';
 import { ToolError } from './errors.js';
 
-const PACKAGE_VERSION = '0.1.0';
-const USER_AGENT = `belex-mcp/${PACKAGE_VERSION} (+https://github.com/filipovicfilip222-alt/belex-mcp)`;
+const PACKAGE_VERSION = '0.1.1';
+const USER_AGENT = `belex-mcp/${PACKAGE_VERSION} (+https://github.com/filipovicfilip222/belex-mcp)`;
 
 /** Politeness budget. See ADR 0005. */
 const MIN_INTERVAL_MS_PER_HOST = 1_000;

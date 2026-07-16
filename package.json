@@ -1,17 +1,17 @@
 {
   "name": "belex-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "MCP server exposing Belgrade Stock Exchange (Belex) and National Bank of Serbia (NBS) data as tools for LLM clients.",
   "type": "module",
   "license": "MIT",
   "author": "Filip Filipovic",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/filipovicfilip222-alt/belex-mcp.git"
+    "url": "git+https://github.com/filipovicfilip222/belex-mcp.git"
   },
-  "homepage": "https://github.com/filipovicfilip222-alt/belex-mcp#readme",
+  "homepage": "https://github.com/filipovicfilip222/belex-mcp#readme",
   "bugs": {
-    "url": "https://github.com/filipovicfilip222-alt/belex-mcp/issues"
+    "url": "https://github.com/filipovicfilip222/belex-mcp/issues"
   },
   "keywords": [
     "mcp",

@@ -6,7 +6,7 @@
 > financial market.
 
 [![npm](https://img.shields.io/npm/v/belex-mcp.svg)](https://www.npmjs.com/package/belex-mcp)
-[![CI](https://github.com/filipovicfilip222-alt/belex-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/filipovicfilip222-alt/belex-mcp/actions/workflows/ci.yml)
+[![CI](https://github.com/filipovicfilip222/belex-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/filipovicfilip222/belex-mcp/actions/workflows/ci.yml)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 ## What is this?
@@ -99,7 +99,7 @@ Decisions and trade-offs are recorded as ADRs under
 ## Development
 
 ```bash
-git clone https://github.com/filipovicfilip222-alt/belex-mcp.git
+git clone https://github.com/filipovicfilip222/belex-mcp.git
 cd belex-mcp
 npm install
 npm run typecheck   # strict TS check

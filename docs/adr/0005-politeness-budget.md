@@ -23,7 +23,7 @@ The HTTP layer enforces, unconditionally:
    with base 500 ms. After three failures, throw `UPSTREAM_DOWN` (or
    `RATE_LIMITED` for repeated 429s).
 4. **Stable User-Agent.** Always
-   `belex-mcp/<version> (+https://github.com/filipovicfilip222-alt/belex-mcp)`.
+   `belex-mcp/<version> (+https://github.com/filipovicfilip222/belex-mcp)`.
    Sites that want to contact us can find us.
 5. **Cache aggressively.** The TTLs in ADR 0002 are tuned so that a realistic
    conversation session can run dozens of tool calls and produce only a
