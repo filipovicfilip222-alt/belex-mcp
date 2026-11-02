@@ -80,11 +80,25 @@ Three demo conversations that exercise multiple tools live in
 
 ## Data sources and terms
 
-Data is sourced from public pages of `bgdx.rs` and `nbs.rs` and cached in
-process (LRU; no external dependencies). `belex-mcp` is not affiliated with
-the Belgrade Stock Exchange or the National Bank of Serbia. Prices and rates
-are intended for informational use; for trading or settlement, use the
-authoritative source directly.
+The data belongs to the Belgrade Stock Exchange (BELEX) and the National Bank
+of Serbia (NBS). `belex-mcp` is not affiliated with either of them.
+
+- **Where the data comes from.** The server runs locally over stdio. When a
+  tool is called, your machine fetches the public pages of `bgdx.rs` and
+  `nbs.rs` and keeps the result in an in-process cache (LRU). This project
+  does not host, store or republish the data. The exact pages are listed in
+  [`docs/data-sources.md`](docs/data-sources.md).
+- **Terms of use.** Each source's own terms apply to its data:
+  - BELEX: [Disclaimer](https://bgdx.rs/eng/o_berzi/disclaimer) and
+    [Data Feed](https://bgdx.rs/eng/proizvodi_i_usluge/datafeed)
+  - NBS: [Copyright](https://nbs.rs/en/copyright/index.html)
+
+  You are responsible for using the data in line with these terms, especially
+  before you store, republish or commercially use it.
+- **Accuracy.** Prices and rates are for information only. For trading or
+  settlement, use the official source directly.
+- **Tests.** The fixtures in this repository are hand-written with invented
+  values; they are not copies of BELEX or NBS pages.
 
 The HTTP layer enforces a politeness budget of one request per second per
 host, exponential backoff with jitter, and a stable `User-Agent`.
