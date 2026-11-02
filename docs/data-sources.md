@@ -1,91 +1,77 @@
 # Data sources
 
-This document is the **Week 0 deliverable** referenced in
-[`belex-mcp-project-docs.md` §4.1](../belex-mcp-project-docs.md). Per the project
-rules, no tool code should be merged that depends on a source row whose
-`Verified` column is still `no`.
+Every upstream page `belex-mcp` reads, as implemented in
+`src/clients/belexClient.ts` and `src/clients/nbsClient.ts`. URL patterns and
+selectors were checked against the live pages on 2026-05-14.
 
-Status legend:
-
-- `verified` — URL fetched, response shape inspected, fixture saved under `fixtures/`
-- `partial`  — URL fetched but parsing strategy is provisional
-- `needs verification` — endpoint documented from public knowledge only; **must be
-  re-checked against the live site before relying on it**
+All requests are made from the user's machine when a tool is called. Nothing
+is hosted or stored outside the in-process cache. Use of the data is subject
+to each source's terms; see [Data sources and terms](../README.md#data-sources-and-terms)
+in the README.
 
 ---
 
-## Belex (Belgrade Stock Exchange)
+## Belex (Belgrade Stock Exchange): `https://bgdx.rs`
 
-| # | Source | URL pattern (candidate) | Format | Refresh | Auth | Rate limit | Status | Notes |
-|---|---|---|---|---|---|---|---|---|
-| B1 | Listed instruments | `https://www.belex.rs/eng/trgovanje/hartije` | HTML | EOD | none | TBD | needs verification | Source for `belex_list_companies`. Look for a `<table>` of symbols with ISIN / name / market column. |
-| B2 | Company profile | `https://www.belex.rs/eng/trgovanje/hartija/<SYMBOL>` | HTML | as-changed | none | TBD | needs verification | Source for `belex_get_company_profile`. Confirm whether ISIN, sector, website, address all live on one page. |
-| B3 | Single-instrument quote | `https://www.belex.rs/eng/trgovanje/hartija/<SYMBOL>` | HTML | intraday + EOD | none | TBD | needs verification | Source for `belex_get_quote`. Confirm field labels for last / open / high / low / volume / turnover. |
-| B4 | Historical prices CSV | `https://www.belex.rs/...?action=hist_export&symbol=<S>&from=<d>&to=<d>` | CSV | EOD | none | TBD | needs verification | Prefer CSV export over scraping a paginated HTML table if it exists; otherwise fall back to HTML. |
-| B5 | Index page | `https://www.belex.rs/eng/trgovanje/indeksi/belex15` (and `/belexline`) | HTML | intraday | none | TBD | needs verification | Source for `belex_get_index`. |
-| B6 | Index constituents | `https://www.belex.rs/eng/trgovanje/indeksi/belex15/sastav` | HTML | as-changed | none | TBD | needs verification | Source for `belex_get_index_constituents`. Weights may not be published; if absent, return `weight_pct: undefined`. |
-| B7 | Daily market summary | `https://www.belex.rs/eng/trgovanje/izvestaji/dnevni` | HTML | EOD | none | TBD | needs verification | Source for `belex_get_market_summary` (turnover, top gainers/losers/most-traded). |
+The exchange's site moved from `belex.rs` to `bgdx.rs`; the client only uses
+`bgdx.rs`. All pages are server-rendered HTML in English (`/eng/...`) and
+need no authentication. Table numbers below are 0-based, as in the code.
 
-### Belex investigation checklist
+| # | Page | URL | Used by | Status | Notes |
+|---|---|---|---|---|---|
+| B1 | Prime Listing shares | `/eng/trgovanje/dnevni/prime/akcije` | `belex_list_companies` (`regulated`) | verified 2026-05-14 | First `<table>`; symbol is the link text, company name is the link's `title`. No ISIN on this page. |
+| B2 | Open Market shares | `/eng/trgovanje/dnevni/open/akcije` | `belex_list_companies` (`regulated`) | verified 2026-05-14 | Same layout as B1. |
+| B3 | MTP shares | `/eng/trgovanje/dnevni/mtp/akcije` | `belex_list_companies` (`mtp`) | verified 2026-05-14 | Same layout as B1. |
+| B4 | Instrument daily page | `/eng/trgovanje/hartija/dnevni/<SYMBOL>` | `belex_get_company_profile`, `belex_get_quote` | verified 2026-05-14 | Table 1 is "Basic data" (name, ISIN, sector, web site); table 2 is "Daily data" (price, change, volume, turnover, open, high, low). An empty body or 404 maps to `NOT_FOUND`. |
+| B5 | Instrument history | `/eng/trgovanje/istorijski/<SYMBOL>` | `belex_get_historical_prices` | verified 2026-05-14 | Table 1, one row per trading day. The page ignores date parameters and always serves roughly the last 20 trading days; the client filters to `[from, to]`. |
+| B6 | Index daily page | `/eng/trgovanje/indeksi/belex15/dnevni`, `/eng/trgovanje/indeksi/belexline/dnevni` | `belex_get_index` | verified 2026-05-14 | Table 2 is "Daily data" (value, % change). |
+| B7 | Index basket | `/eng/trgovanje/indeksi/belex15/korpa`, `/eng/trgovanje/indeksi/belexline/korpa` | `belex_get_index_constituents` | verified 2026-05-14 for BELEX15 | Table 0: issuer, symbol, quantity, free-float coefficient, weight. BELEXLINE uses the same URL pattern. |
+| B8 | Market activity (gainers) | `/eng/trgovanje/aktivnost/rast` | `belex_get_market_summary` | verified 2026-05-14 | Several tables with issuer, symbol, price, % change, volume, turnover. Rows are de-duplicated by symbol. `total_turnover` is the sum of the turnover column of the rows on this page. |
 
-For each candidate above, when you sit down to verify:
+## NBS (National Bank of Serbia)
 
-1. `curl -A 'belex-mcp/dev' '<url>' -o fixtures/belex/<name>.html` — save the
-   actual response.
-2. Open in a browser side-by-side; check that `curl` and the browser see the
-   same DOM (some Belex pages render server-side, some hydrate).
-3. Update the parser in `src/clients/belexClient.ts` to match the real
-   selectors. Replace every `// VERIFY:` comment touched.
-4. Flip the row's `Status` to `verified` and commit the fixture in the same PR
-   as the parser change.
+| # | Page | URL | Used by | Status | Notes |
+|---|---|---|---|---|---|
+| N1 | Current official middle rate list | `https://webappcenter.nbs.rs/ExchangeRateWebApp/ExchangeRate/CurrentMiddleRate` (GET) | `nbs_list_currencies`, `nbs_get_exchange_rate` without `date` | verified 2026-05-14 | HTML table: currency code, numeric code, country, unit ("ВАЖИ ЗА"), middle rate. `mid` = middle rate / unit (e.g. HUF is quoted per 100). Only the middle rate is published here, so `buy`/`sell` are `null`. |
+| N2 | Official middle rate list by date | `https://webappcenter.nbs.rs/ExchangeRateWebApp/ExchangeRate/IndexByDate` (POST, form body `Date=M/D/YYYY&ExchangeRateListTypeID=3`) | `nbs_get_exchange_rate` with `date`, `nbs_get_exchange_rate_series` | verified 2026-05-14 | Same table as N1. An empty body or 404 (weekends, holidays) maps to `NOT_FOUND`. The series tool makes one request per calendar day in the range. |
+| N3 | Interest rates page | `https://www.nbs.rs/sr_RS/ciljevi-i-funkcije/monetarna-politika/kamatne-stope/` | `nbs_get_reference_rate` | verified 2026-05-14 | Row labelled "Референтна каматна стопа". The client reads the current rate; the tool's `date` input is currently ignored. |
 
----
+### Not used
 
-## NBS (Narodna banka Srbije)
-
-| # | Source | URL pattern (candidate) | Format | Refresh | Auth | Rate limit | Status | Notes |
-|---|---|---|---|---|---|---|---|---|
-| N1 | Currency list | `https://www.nbs.rs/kursnaListaModul/SrednjiKursLista.faces` | HTML | static-ish | none | low | needs verification | Source for `nbs_list_currencies`. May also be derived from a single rate XML. |
-| N2 | Daily rate XML | `https://www.nbs.rs/kursnaListaModul/SrednjiKursnaLista.xml` | XML | daily 08:00 CET | none | low | needs verification | Source for `nbs_get_exchange_rate`. Verify exact URL — historical NBS exports have used `.faces`-served downloads. |
-| N3 | Rate history | `https://www.nbs.rs/...?from=<d>&to=<d>&currency=<C>` | XML or CSV | daily | none | low | needs verification | Source for `nbs_get_exchange_rate_series`. May require day-by-day calls if no range endpoint exists. |
-| N4 | Reference rate | `https://www.nbs.rs/internet/english/30/30_4/` | HTML | as-changed | none | low | needs verification | Source for `nbs_get_reference_rate`. Single percentage value on the page. |
-| N5 | Inflation (CPI) | `https://www.nbs.rs/internet/english/scripts/showContent.html?id=14512` | HTML | monthly | none | low | needs verification | Source for `nbs_get_inflation`. Republic Statistical Office (RZS) is the authoritative source; NBS republishes. Watch for stale data. |
-| N6 | SOAP rate service | `https://webservices.nbs.rs/...?wsdl` | SOAP | daily | account | n/a | out of scope (v0.1) | Documented in NBS site; requires registration. Not used in v0.1. |
-
-### NBS investigation checklist
-
-1. NBS exposes both Serbian and English-language pages; the English path
-   (`/internet/english/...`) tends to be more stable for our use. Pin to English
-   for v0.1.
-2. The exchange-rate XML is the load-bearing source. If it has moved or the
-   URL pattern changed, **stop and re-plan NBS before writing more parsers**.
-3. Save one weekday's XML and one weekend's XML to `fixtures/nbs/` — NBS does
-   not publish weekend rates, and our error path for that case is `NOT_FOUND`,
-   not `UPSTREAM_DOWN`. We need both fixtures to test that branch.
+| Source | Why |
+|---|---|
+| `https://www.nbs.rs/kursnaListaModul/SrednjiKursnaLista.xml` | Decommissioned by NBS; replaced by N1/N2. |
+| NBS CPI / inflation page | No stable public source after the NBS site redesign. `nbs_get_inflation` is not registered (see README, Known limitations). |
+| NBS web service (`webservices.nbs.rs`) | Official SOAP service for exchange rates; requires registration. Not used. |
 
 ---
+
+## When a page changes
+
+1. Run `npm run test:integration` (hits the live pages listed above).
+2. Compare the live page with the parser in `src/clients/` and update the
+   selectors.
+3. Update the matching synthetic fixture under `fixtures/` so it mirrors the
+   new table structure, with invented names and values. Do not commit saved
+   copies of upstream pages; see [`fixtures/README.md`](../fixtures/README.md).
+4. Update the row above and its status date.
 
 ## Politeness budget
 
-Independent of which sources we end up using:
+See [ADR 0005](adr/0005-politeness-budget.md). In short:
 
-- One outbound request per second per host, max. Implemented in
-  `src/lib/http.ts` as a per-host token bucket.
+- One outbound request per second per host, enforced in `src/lib/http.ts`.
 - `User-Agent: belex-mcp/<version> (+https://github.com/filipovicfilip222/belex-mcp)`.
-- Exponential backoff with full jitter on `5xx` / `429`.
-- No concurrent fetches against the same path.
-- Cache TTLs (see §4.2 of the project docs): quotes 60s, indices 60s,
-  historical 24h, rates 6h, profiles 7d.
+- Exponential backoff with full jitter on `5xx` / `429`, up to three retries.
+- Identical in-flight GET requests are collapsed into one fetch.
+- Cache TTLs (`src/lib/cache.ts`): quotes 60 s, indices and market summary
+  60 s, historical bars 24 h, exchange and reference rates 6 h, company
+  profiles, company and currency lists and index baskets 7 days.
 
-## Known unknowns / risks captured early
+## Known risks
 
-- **Belex CSV export availability**: not confirmed. If it does not exist, the
-  historical-prices tool will scrape the paginated HTML table and may be
-  significantly slower for long date ranges. Behavior is acceptable but the
-  per-call cost is much higher; account for the cache TTL accordingly.
-- **NBS endpoint stability**: NBS has moved URLs in the past. The `nbsClient`
-  abstracts the URL set behind a small `endpoints` object so a URL move is a
-  one-file change.
-- **Inflation source**: NBS republishes RZS data with a lag. We will surface
-  `period` exactly as published rather than `latest` always, so the LLM can
-  tell the user when the data point is from.
+- **Page structure changes.** Every tool depends on HTML table layout. The
+  integration tests are the early warning.
+- **URL moves.** Both sources have moved URLs before (`belex.rs` → `bgdx.rs`,
+  NBS XML → web app). Each client keeps its URLs in one `endpoints` object, so
+  a move is a one-file change.

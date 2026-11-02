@@ -5,8 +5,9 @@ Status: Accepted
 
 ## Context
 
-`belex.rs` and `nbs.rs` are not commercial data providers. They are government
-and exchange websites without published rate limits or commercial APIs. We
+`bgdx.rs` (the Belgrade Stock Exchange, formerly `belex.rs`) and `nbs.rs` are
+not commercial data providers. They are public exchange and central-bank
+websites without published rate limits or commercial APIs. We
 have to assume that abusive client behavior gets us blocked, and that being
 blocked breaks every user of this MCP server at once.
 
@@ -42,4 +43,5 @@ revisiting.
   tools in quick succession will see staggered latencies on the first call
   for each. Subsequent calls hit cache.
 - We accept that we are slightly slower than the absolute minimum. That is
-  the price of being able to ship this without permission.
+  the price of being a well-behaved client of sites that publish no API or
+  rate limits.

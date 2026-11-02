@@ -78,9 +78,9 @@ Full tool reference: [`docs/tools.md`](docs/tools.md).
 Three demo conversations that exercise multiple tools live in
 [`examples/demo-prompts.md`](examples/demo-prompts.md).
 
-## Data sources & disclaimer
+## Data sources and terms
 
-Data is sourced from public pages of `belex.rs` and `nbs.rs` and cached in
+Data is sourced from public pages of `bgdx.rs` and `nbs.rs` and cached in
 process (LRU; no external dependencies). `belex-mcp` is not affiliated with
 the Belgrade Stock Exchange or the National Bank of Serbia. Prices and rates
 are intended for informational use; for trading or settlement, use the
@@ -98,8 +98,8 @@ LLM client (Claude Desktop / Cursor)
 belex-mcp server
   ├── MCP SDK runtime
   ├── Tool registry + Zod input schemas
-  ├── belexClient   ──► belex.rs (HTML)
-  └── nbsClient     ──► nbs.rs (XML + HTML)
+  ├── belexClient   ──► bgdx.rs (HTML)
+  └── nbsClient     ──► nbs.rs (HTML)
         ▼
 HTTP layer (undici, retry+backoff, LRU cache, rate limiter)
 ```
