@@ -1,9 +1,9 @@
 # belex-mcp
 
 > MCP server for **Belgrade Stock Exchange (Belex)** and **National Bank of
-> Serbia (NBS)** data. The first open-source [Model Context
-> Protocol](https://modelcontextprotocol.io) server targeting the Serbian
-> financial market.
+> Serbia (NBS)** data. To my knowledge, the first open-source
+> [MCP](https://modelcontextprotocol.io) server for the Serbian financial
+> market.
 
 [![npm](https://img.shields.io/npm/v/belex-mcp.svg)](https://www.npmjs.com/package/belex-mcp)
 [![CI](https://github.com/filipovicfilip222/belex-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/filipovicfilip222/belex-mcp/actions/workflows/ci.yml)
