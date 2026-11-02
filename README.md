@@ -51,7 +51,7 @@ RSD unless noted.
 | `belex_list_companies` | Instruments listed on Belex |
 | `belex_get_company_profile` | Profile for a single symbol |
 | `belex_get_quote` | Latest quote (last, OHLCV, change %) |
-| `belex_get_historical_prices` | Daily OHLCV bars across a range |
+| `belex_get_historical_prices` | Daily OHLCV bars for roughly the last 20 trading days |
 | `belex_get_index` | BELEX15 / BELEXLINE current value |
 | `belex_get_index_constituents` | Index members and weights |
 | `belex_get_market_summary` | EOD turnover, gainers, losers, most-traded |
@@ -69,6 +69,9 @@ Full tool reference: [`docs/tools.md`](docs/tools.md).
   registered. It will come back once it returns real data.
 - `nbs_get_exchange_rate` returns only the official middle rate (`mid`). The
   `buy` and `sell` fields are always `null`.
+- `belex_get_historical_prices` only covers roughly the last 20 trading days.
+  The source page ignores date parameters, so the bars are filtered to
+  `[from, to]` locally and older ranges return an empty array.
 
 ## Examples
 

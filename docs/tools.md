@@ -73,7 +73,8 @@ Latest quote for a symbol.
 
 ### `belex_get_historical_prices`
 
-OHLCV bars for a symbol across a date range.
+Daily OHLCV bars for a symbol for roughly the last 20 trading days, filtered
+to `[from, to]`. Older ranges return an empty array.
 
 **Input**
 
@@ -232,3 +233,7 @@ NBS reference (key policy) rate.
 - **`nbs_get_exchange_rate` returns only the official middle rate.** `buy`
   and `sell` are always `null`; the fields stay in the output for
   compatibility.
+- **`belex_get_historical_prices` covers roughly the last 20 trading days.**
+  The Belex history page ignores date parameters and always serves the most
+  recent ~20 sessions. The client filters those to `[from, to]`; a range
+  older than that returns an empty array, not an error.

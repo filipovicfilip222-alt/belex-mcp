@@ -1,5 +1,6 @@
 /**
- * Tool: `belex_get_historical_prices` — OHLCV bars for a date range.
+ * Tool: `belex_get_historical_prices` — daily OHLCV bars for roughly the last
+ * 20 trading days, filtered to a date range.
  */
 
 import type { z } from 'zod';
@@ -12,7 +13,7 @@ import { parseIsoDate } from '../../lib/time.js';
 export const name = 'belex_get_historical_prices';
 
 export const description =
-  'Historical daily OHLCV bars for a Belex-listed symbol across a date range. Returns ascending bars.';
+  'Daily OHLCV bars for a Belex-listed symbol for roughly the last 20 trading days, filtered to [from, to]. Older ranges return an empty array. Returns ascending bars.';
 
 export const inputSchema = HistoricalPricesInput;
 
