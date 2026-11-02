@@ -37,7 +37,8 @@ agent or pretending the data didn't exist. This collapses that into one
 }
 ```
 
-4. Restart Claude Desktop. Ask: _"What was the EUR/RSD midrate yesterday?"_.
+4. Restart Claude Desktop. Ask: _"What was the official EUR/RSD middle rate
+   yesterday?"_.
    See [`examples/demo-prompts.md`](examples/demo-prompts.md) for more.
 
 ## Tools
@@ -55,8 +56,8 @@ RSD unless noted.
 | `belex_get_index_constituents` | Index members and weights |
 | `belex_get_market_summary` | EOD turnover, gainers, losers, most-traded |
 | `nbs_list_currencies` | Currencies NBS publishes |
-| `nbs_get_exchange_rate` | Mid / buy / sell for a date |
-| `nbs_get_exchange_rate_series` | Daily mid-rates across a range |
+| `nbs_get_exchange_rate` | Official middle rate for a date |
+| `nbs_get_exchange_rate_series` | Daily official middle rates across a range |
 | `nbs_get_reference_rate` | NBS key policy rate |
 
 Full tool reference: [`docs/tools.md`](docs/tools.md).
@@ -66,6 +67,8 @@ Full tool reference: [`docs/tools.md`](docs/tools.md).
 - `nbs_get_inflation` is temporarily removed. After the NBS website redesign
   there is no stable public source for CPI data, so the tool is not
   registered. It will come back once it returns real data.
+- `nbs_get_exchange_rate` returns only the official middle rate (`mid`). The
+  `buy` and `sell` fields are always `null`.
 
 ## Examples
 

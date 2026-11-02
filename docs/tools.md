@@ -147,7 +147,7 @@ End-of-day market summary.
 
 ### `nbs_list_currencies`
 
-Currencies for which NBS publishes a daily mid-rate.
+Currencies for which NBS publishes a daily official middle rate.
 
 **Input** — none.
 
@@ -159,7 +159,8 @@ Currencies for which NBS publishes a daily mid-rate.
 
 ### `nbs_get_exchange_rate`
 
-Official mid / buy / sell rate against RSD on a given date.
+Official NBS middle rate against RSD on a given date, per 1 unit of the
+currency.
 
 **Input**
 
@@ -174,9 +175,9 @@ Official mid / buy / sell rate against RSD on a given date.
 |---|---|---|
 | `currency` | `string` | echoed |
 | `date` | `string` | ISO date, the date the rate is valid for |
-| `buy` | `number \| null` | bank buy rate |
-| `mid` | `number \| null` | official midrate |
-| `sell` | `number \| null` | bank sell rate |
+| `buy` | `null` | always `null`: only the official middle rate is available |
+| `mid` | `number \| null` | official middle rate |
+| `sell` | `null` | always `null`: only the official middle rate is available |
 | `source` | `"NBS"` | literal |
 
 NBS does not publish rates on weekends and Serbian public holidays. Calling
@@ -188,7 +189,7 @@ this tool with such a date returns `NOT_FOUND`.
 
 ### `nbs_get_exchange_rate_series`
 
-A time series of mid-rates for one currency.
+A time series of official middle rates for one currency.
 
 **Input**
 
@@ -228,3 +229,6 @@ NBS reference (key policy) rate.
   register it: after the NBS website redesign there is no stable public
   source for CPI data. The client stub stays in `src/clients/nbsClient.ts`;
   the tool will be registered again once it returns real data.
+- **`nbs_get_exchange_rate` returns only the official middle rate.** `buy`
+  and `sell` are always `null`; the fields stay in the output for
+  compatibility.

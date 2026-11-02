@@ -1,5 +1,5 @@
 /**
- * Tool: `nbs_list_currencies` — currencies NBS publishes mid-rates for.
+ * Tool: `nbs_list_currencies` — currencies NBS publishes an official middle rate for.
  */
 
 import { z } from 'zod';
@@ -11,7 +11,7 @@ import { toToolError } from '../../lib/errors.js';
 export const name = 'nbs_list_currencies';
 
 export const description =
-  'List currencies for which the National Bank of Serbia (NBS) publishes a daily mid-rate.';
+  'List currencies for which the National Bank of Serbia (NBS) publishes a daily official middle rate.';
 
 export const inputSchema = z.object({}).strict();
 

@@ -5,7 +5,7 @@ to be pasted into Claude Desktop with the `belex-mcp` server connected.
 
 ## 1. Currency check, with a comparison
 
-> What was the EUR midrate yesterday, and how does it compare to a month ago?
+> What was the official EUR middle rate yesterday, and how does it compare to a month ago?
 
 Expected tool calls:
 1. `nbs_get_exchange_rate({ currency: "EUR", date: "<yesterday>" })`
@@ -13,7 +13,7 @@ Expected tool calls:
 
 Expected answer style:
 
-> The midrate on **2026-05-11** was **117.25** RSD/EUR. A month earlier on
+> The official middle rate on **2026-05-11** was **117.25** RSD/EUR. A month earlier on
 > **2026-04-11** it was **117.04**, so the dinar has weakened by roughly **0.18%**
 > over the month.
 

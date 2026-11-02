@@ -1,5 +1,6 @@
 /**
- * Tool: `nbs_get_exchange_rate` — official mid/buy/sell rate against RSD.
+ * Tool: `nbs_get_exchange_rate` — official NBS middle rate against RSD.
+ * `buy` and `sell` are always null (see nbsClient.getExchangeRate).
  */
 
 import type { z } from 'zod';
@@ -11,7 +12,7 @@ import { toToolError } from '../../lib/errors.js';
 export const name = 'nbs_get_exchange_rate';
 
 export const description =
-  'Official NBS exchange rate (buy / mid / sell, against RSD) for a currency on a given date. Defaults to the most recent published rate.';
+  'Official NBS middle rate (against RSD, per 1 unit of currency) for a currency on a given date, returned in `mid`. Defaults to the most recent published rate. Only the official middle rate is available: `buy` and `sell` are always null.';
 
 export const inputSchema = ExchangeRateInput;
 

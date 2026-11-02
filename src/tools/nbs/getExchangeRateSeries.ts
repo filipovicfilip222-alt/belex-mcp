@@ -1,5 +1,5 @@
 /**
- * Tool: `nbs_get_exchange_rate_series` — daily mid-rates across a range.
+ * Tool: `nbs_get_exchange_rate_series` — daily official middle rates across a range.
  */
 
 import type { z } from 'zod';
@@ -12,7 +12,7 @@ import { parseIsoDate } from '../../lib/time.js';
 export const name = 'nbs_get_exchange_rate_series';
 
 export const description =
-  'Series of official NBS mid-rates for one currency across a date range. Skips weekends and holidays (non-publication days).';
+  'Series of official NBS middle rates for one currency across a date range. Skips weekends and holidays (non-publication days).';
 
 export const inputSchema = ExchangeRateSeriesInput;
 

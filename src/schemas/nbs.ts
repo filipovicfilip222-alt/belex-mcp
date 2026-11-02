@@ -47,6 +47,8 @@ export type Currency = z.infer<typeof Currency>;
 export const ExchangeRate = z.object({
   currency: z.string(),
   date: z.string(),
+  // The NBS source only publishes the official middle rate, so `buy` and
+  // `sell` are always null. They stay in the shape for compatibility.
   buy: z.number().nullable(),
   mid: z.number().nullable(),
   sell: z.number().nullable(),
