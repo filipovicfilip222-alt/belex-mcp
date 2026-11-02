@@ -6,6 +6,34 @@ and the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format.
 
 ## [Unreleased]
 
+### Removed
+- `nbs_get_inflation` is no longer registered: it always failed with
+  `UPSTREAM_DOWN`. It will be registered again once it has a working CPI
+  source. The server now exposes 11 tools.
+- Saved copies of `bgdx.rs` pages (`fixtures/belex/*_live.html`, 18 files) and
+  six unused fixtures.
+
+### Changed
+- Unit-test fixtures are hand-written table skeletons with invented issuers,
+  tickers and values; test expectations updated to match.
+- Tool descriptions: the NBS rate tools now say "official middle rate", and
+  `nbs_get_exchange_rate` states that `buy` and `sell` are always `null`.
+  `belex_get_historical_prices` states that it covers roughly the last 20
+  trading days and that older ranges return an empty array.
+
+### Added
+- README: "Known limitations" and "Data sources and terms" sections.
+- `docs/tools.md`: "Known limitations" section.
+
+### Fixed
+- README: the "first open-source MCP server" claim is now hedged ("To my
+  knowledge, ...").
+- README, ADR 0005 and `docs/data-sources.md` still named the old `belex.rs`
+  domain; they now use `bgdx.rs`. `docs/data-sources.md` is rewritten from the
+  endpoints the clients actually call.
+- README: broken link to a project document that is not in the repository,
+  and a leftover CI test comment.
+
 ## [0.1.0] — 2026-05-14
 
 First public release. All selectors validated against live pages.
