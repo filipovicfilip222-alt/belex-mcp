@@ -119,8 +119,7 @@ npm test            # vitest unit tests
 npm run test:integration   # opt-in; hits live sources
 ```
 
-Repository layout follows [§7 of the project
-docs](belex-mcp-project-docs.md#7-repository-layout). Every tool has a Zod
+Design notes, tool reference and ADRs live under [`docs/`](docs/). Every tool has a Zod
 input schema, a fixture-backed unit test, and a wrapper in
 `src/clients/`. See [`fixtures/README.md`](fixtures/README.md) for fixture
 conventions.
@@ -134,5 +133,3 @@ three files.
 ## License
 
 MIT. See [LICENSE](LICENSE).
-
-<!-- dispatch test: touch -->
