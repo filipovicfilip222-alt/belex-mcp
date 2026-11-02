@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<!-- Synthetic fixture: mirrors the table layout of the bgdx.rs history page
+     (/eng/trgovanje/istorijski/<SYMBOL>). The ticker and every value are
+     invented. -->
+<html><body>
+
+<!-- Table 0: sidebar index widget (ignored by parser — uses table index 1) -->
+<table><tr><td>Value</td><td>1.000,00</td></tr></table>
+
+<!-- Table 1: Historical data
+     Header has 13 cols; data rows have 14 cols (extra arrow-image cell after Price).
+     Col index: 0=Date 1=Close 2=ArrowImg 3=%Change 4=Volume 5=Turnover 6=Open 7=Low 8=High -->
+<table>
+<tr>
+  <th>Date</th><th>Price</th><th>% Change</th><th>Volume</th><th>Turnover</th>
+  <th>Open</th><th>Low</th><th>High</th><th>VWAP</th><th>Sum Ask</th>
+  <th>Sum Bid</th><th>No. of Trans.</th><th>Trading*</th>
+</tr>
+<tr>
+  <td>12.05.2026.</td><td>2.345</td><td><img src="/arr.gif"></td><td>0,64%</td>
+  <td>4.321</td><td>0</td><td>2.330</td><td>2.320</td><td>2.350</td>
+  <td>2.340</td><td>1000</td><td>100</td><td>3</td><td>CTM</td>
+</tr>
+<tr>
+  <td>11.05.2026.</td><td>2.330</td><td><img src="/arr.gif"></td><td>0,00%</td>
+  <td>3.000</td><td>0</td><td>2.330</td><td>2.325</td><td>2.335</td>
+  <td>2.330</td><td>800</td><td>80</td><td>2</td><td>CTM</td>
+</tr>
+<tr>
+  <td>10.05.2026.</td><td>2.330</td><td><img src="/arr.gif"></td><td>-0,43%</td>
+  <td>2.500</td><td>0</td><td>2.340</td><td>2.310</td><td>2.345</td>
+  <td>2.332</td><td>700</td><td>70</td><td>2</td><td>CTM</td>
+</tr>
+</table>
+
+</body></html>

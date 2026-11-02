@@ -25,9 +25,9 @@ describe('Belex schemas', () => {
   it('CompanyListItem accepts a valid row', () => {
     expect(
       CompanyListItem.parse({
-        symbol: 'AERO',
-        name: 'Aerodrom NT a.d.',
-        isin: 'RSAEROE57612',
+        symbol: 'EXMP',
+        name: 'Example Holding a.d.',
+        isin: 'RSEXMPE00001',
         market: 'regulated',
       }),
     ).toBeDefined();

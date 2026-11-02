@@ -1,8 +1,9 @@
 /**
  * Parser tests for the Belex client.
  *
- * Fixtures under fixtures/belex/ match the live belex.rs HTML structure
- * validated on 2026-05-14. Tests do not hit the network.
+ * Fixtures under fixtures/belex/ are synthetic: they mirror the table
+ * structure of the bgdx.rs pages (checked on 2026-05-14), with invented
+ * issuers, tickers and values. Tests do not hit the network.
  */
 
 import { describe, expect, it, beforeEach, vi } from 'vitest';
@@ -82,20 +83,20 @@ describe('listCompanies', () => {
     const list = await belex.listCompanies();
     expect(list).toHaveLength(4);
     // Name comes from the title attribute on the symbol link
-    expect(list.find((r) => r.symbol === 'AERO')).toMatchObject({
-      symbol: 'AERO',
-      name: 'Aerodrom Nikola Tesla a.d. Beograd',
+    expect(list.find((r) => r.symbol === 'EXMP')).toMatchObject({
+      symbol: 'EXMP',
+      name: 'Example Holding a.d. Beograd',
       isin: null, // not available on listing pages
       market: 'regulated',
     });
-    expect(list.find((r) => r.symbol === 'JESV')?.market).toBe('mtp');
+    expect(list.find((r) => r.symbol === 'TSTM')?.market).toBe('mtp');
   });
 
   it('filters by market=mtp — fetches only MTP page', async () => {
     mockedFetchText.mockResolvedValueOnce(readFixture('mtp_listing.html'));
     const mtp = await belex.listCompanies('mtp');
     expect(mtp).toHaveLength(1);
-    expect(mtp[0].symbol).toBe('JESV');
+    expect(mtp[0].symbol).toBe('TSTM');
     expect(mockedFetchText).toHaveBeenCalledTimes(1);
   });
 
@@ -113,14 +114,14 @@ describe('listCompanies', () => {
 
 describe('getCompanyProfile', () => {
   it('parses name, isin, sector, website from the detail page', async () => {
-    mockedFetchText.mockResolvedValueOnce(readFixture('company_detail_aero.html'));
-    const profile = await belex.getCompanyProfile('AERO');
+    mockedFetchText.mockResolvedValueOnce(readFixture('company_detail_exmp.html'));
+    const profile = await belex.getCompanyProfile('EXMP');
     expect(profile).toEqual({
-      symbol: 'AERO',
-      name: 'Aerodrom Nikola Tesla a.d. Beograd',
-      isin: 'RSAEROE57612',
-      sector: 'Transportation',
-      website: 'https://www.beg.aero',
+      symbol: 'EXMP',
+      name: 'Example Holding a.d. Beograd',
+      isin: 'RSEXMPE00001',
+      sector: 'Manufacturing',
+      website: 'https://example.com',
       address: null,
     });
   });
@@ -135,16 +136,16 @@ describe('getCompanyProfile', () => {
 
 describe('getQuote', () => {
   it('parses price, change, ohlcv from the daily data table', async () => {
-    mockedFetchText.mockResolvedValueOnce(readFixture('company_detail_aero.html'));
-    const q = await belex.getQuote('AERO');
-    expect(q.symbol).toBe('AERO');
-    expect(q.last).toBe(1234.5);
-    expect(q.open).toBe(1230);
-    expect(q.high).toBe(1240);
-    expect(q.low).toBe(1225);
-    expect(q.volume).toBe(15430);
-    expect(q.turnover).toBe(19024350);
-    expect(q.change_pct).toBe(0.37);
+    mockedFetchText.mockResolvedValueOnce(readFixture('company_detail_exmp.html'));
+    const q = await belex.getQuote('EXMP');
+    expect(q.symbol).toBe('EXMP');
+    expect(q.last).toBe(2345.6);
+    expect(q.open).toBe(2330);
+    expect(q.high).toBe(2350);
+    expect(q.low).toBe(2320);
+    expect(q.volume).toBe(4321);
+    expect(q.turnover).toBe(10135338);
+    expect(q.change_pct).toBe(1.25);
     expect(q.ts).toMatch(/^\d{4}-\d{2}-\d{2}T/);
   });
 });
@@ -153,33 +154,33 @@ describe('getQuote', () => {
 
 describe('getHistoricalPrices', () => {
   it('parses OHLCV from 14-column data rows, filters by date range', async () => {
-    mockedFetchText.mockResolvedValueOnce(readFixture('historical_aero.html'));
-    const bars = await belex.getHistoricalPrices('AERO', '2026-05-10', '2026-05-12');
+    mockedFetchText.mockResolvedValueOnce(readFixture('historical_exmp.html'));
+    const bars = await belex.getHistoricalPrices('EXMP', '2026-05-10', '2026-05-12');
     expect(bars).toHaveLength(3);
     // Sorted ascending by date
     expect(bars.map((b) => b.date)).toEqual(['2026-05-10', '2026-05-11', '2026-05-12']);
     // Col mapping: Date(0) Close(1) Arrow(2) %Change(3) Volume(4) Turnover(5) Open(6) Low(7) High(8)
     expect(bars[0]).toEqual({
       date: '2026-05-10',
-      open: 1220,
-      high: 1232,
-      low: 1215,
-      close: 1215,
-      volume: 9200,
+      open: 2340,
+      high: 2345,
+      low: 2310,
+      close: 2330,
+      volume: 2500,
     });
     expect(bars[2]).toEqual({
       date: '2026-05-12',
-      open: 1220,
-      high: 1232,
-      low: 1215,
-      close: 1228,
-      volume: 12100,
+      open: 2330,
+      high: 2350,
+      low: 2320,
+      close: 2345,
+      volume: 4321,
     });
   });
 
   it('returns empty array when date range excludes all rows', async () => {
-    mockedFetchText.mockResolvedValueOnce(readFixture('historical_aero.html'));
-    const bars = await belex.getHistoricalPrices('AERO', '2025-01-01', '2025-01-31');
+    mockedFetchText.mockResolvedValueOnce(readFixture('historical_exmp.html'));
+    const bars = await belex.getHistoricalPrices('EXMP', '2025-01-01', '2025-01-31');
     expect(bars).toHaveLength(0);
   });
 });
@@ -191,8 +192,8 @@ describe('getIndex', () => {
     mockedFetchText.mockResolvedValueOnce(readFixture('index_belex15.html'));
     const idx = await belex.getIndex('BELEX15');
     expect(idx.name).toBe('BELEX15');
-    expect(idx.value).toBe(932.57);
-    expect(idx.change_pct).toBe(0.42);
+    expect(idx.value).toBe(987.65);
+    expect(idx.change_pct).toBe(0.5);
   });
 });
 
@@ -203,8 +204,8 @@ describe('getIndexConstituents', () => {
     mockedFetchText.mockResolvedValueOnce(readFixture('index_constituents_belex15.html'));
     const list = await belex.getIndexConstituents('BELEX15');
     expect(list).toHaveLength(3);
-    expect(list[0]).toEqual({ symbol: 'NIIS', weight_pct: 18.42 });
-    expect(list[1]).toEqual({ symbol: 'AERO', weight_pct: 12.15 });
+    expect(list[0]).toEqual({ symbol: 'EXMP', weight_pct: 18.75 });
+    expect(list[1]).toEqual({ symbol: 'SMPL', weight_pct: 15.5 });
   });
 });
 
@@ -217,20 +218,20 @@ describe('getMarketSummary', () => {
 
     // Gainers: rows with positive %change, sorted desc
     expect(sum.gainers).toEqual([
-      { symbol: 'JESV', change_pct: 5.12 },
-      { symbol: 'AERO', change_pct: 0.37 },
+      { symbol: 'TSTM', change_pct: 4.8 },
+      { symbol: 'EXMP', change_pct: 1.25 },
     ]);
     // Losers: rows with negative %change, sorted asc
     expect(sum.losers).toEqual([
       { symbol: 'FOO1', change_pct: -3.2 },
       { symbol: 'BAR2', change_pct: -1.75 },
-      { symbol: 'NIIS', change_pct: -0.5 },
+      { symbol: 'SMPL', change_pct: -0.6 },
     ]);
     // Most traded: sorted desc by turnover (no duplicates)
-    expect(sum.most_traded[0]).toEqual({ symbol: 'AERO', turnover: 19024350 });
-    expect(sum.most_traded[1]).toEqual({ symbol: 'NIIS', turnover: 18500000 });
+    expect(sum.most_traded[0]).toEqual({ symbol: 'EXMP', turnover: 10135338 });
+    expect(sum.most_traded[1]).toEqual({ symbol: 'SMPL', turnover: 7680000 });
     // Total turnover = sum of all unique rows' turnovers
-    expect(sum.total_turnover).toBe(4200000 + 19024350 + 400000 + 180000 + 18500000);
+    expect(sum.total_turnover).toBe(380000 + 10135338 + 400000 + 180000 + 7680000);
     expect(sum.ts).toMatch(/^\d{4}-\d{2}-\d{2}T/);
   });
 });

@@ -1,8 +1,9 @@
 /**
  * Parser tests for the NBS client.
  *
- * Fixtures under fixtures/nbs/ match the live NBS HTML structure
- * validated on 2026-05-14. Tests do not hit the network.
+ * Fixtures under fixtures/nbs/ are synthetic: they mirror the table
+ * structure of the NBS pages (checked on 2026-05-14), with invented rates.
+ * Tests do not hit the network.
  *
  * Note: the old XML endpoint is decommissioned; parseRatesXml is gone.
  * Exchange rates are now scraped from webappcenter.nbs.rs HTML.
@@ -43,15 +44,15 @@ describe('parseMiddleRateHtml', () => {
   it('parses the four-row CurrentMiddleRate fixture', () => {
     const rows = parseMiddleRateHtml(read('rates_middle_rate.html'));
     expect(rows).toHaveLength(4);
-    expect(rows[0]).toMatchObject({ code: 'EUR', mid: 117.25, date: '2026-05-14' });
-    expect(rows[1]).toMatchObject({ code: 'USD', mid: 108.567, date: '2026-05-14' });
+    expect(rows[0]).toMatchObject({ code: 'EUR', mid: 110, date: '2026-05-14' });
+    expect(rows[1]).toMatchObject({ code: 'USD', mid: 100.5, date: '2026-05-14' });
   });
 
-  it('applies unit multiplier: HUF mid = 3272.59 / 100 = 32.7259', () => {
+  it('applies unit multiplier: HUF mid = 2875.50 / 100 = 28.755', () => {
     const rows = parseMiddleRateHtml(read('rates_middle_rate.html'));
     const huf = rows.find((r) => r.code === 'HUF');
     expect(huf).toBeDefined();
-    expect(huf!.mid).toBeCloseTo(32.7259, 4);
+    expect(huf!.mid).toBeCloseTo(28.755, 4);
   });
 
   it('returns empty array for empty HTML', () => {
@@ -79,7 +80,7 @@ describe('getExchangeRate', () => {
       currency: 'USD',
       date: '2026-05-14',
       buy: null,
-      mid: 108.567,
+      mid: 100.5,
       sell: null,
       source: 'NBS',
     });
@@ -89,7 +90,7 @@ describe('getExchangeRate', () => {
     mockedFetchText.mockResolvedValueOnce(read('rates_middle_rate.html'));
     const rate = await nbs.getExchangeRate('EUR');
     expect(rate.currency).toBe('EUR');
-    expect(rate.mid).toBe(117.25);
+    expect(rate.mid).toBe(110);
     expect(rate.buy).toBeNull();
     expect(rate.sell).toBeNull();
   });
@@ -113,7 +114,7 @@ describe('getReferenceRate', () => {
   it('extracts the reference rate percentage from the Cyrillic-header page', async () => {
     mockedFetchText.mockResolvedValueOnce(read('reference_rate.html'));
     const r = await nbs.getReferenceRate();
-    expect(r.rate_pct).toBe(5.75);
+    expect(r.rate_pct).toBe(4.25);
     expect(r.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 });

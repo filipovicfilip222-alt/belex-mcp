@@ -1,48 +1,37 @@
 # Fixtures
 
-Saved upstream responses used by unit tests. Each fixture pairs with a parser
-test under `tests/unit/`.
+Hand-written HTML used by the unit tests in `tests/unit/`. Each file mirrors
+only the table structure that a parser reads on a `bgdx.rs` or `nbs.rs` page
+(structure checked against the live pages on 2026-05-14). All issuers,
+tickers, ISINs, prices and rates in these files are invented.
 
-## Status of fixtures in this directory
+## Rules
 
-The fixtures committed here are **synthetic** — they were hand-crafted to
-match the parser's *documented* assumptions about the structure of Belex and
-NBS pages. They prove that the parser correctly handles the shape it claims to
-handle, but they do **not** confirm that the shape itself matches the live
-site.
-
-When Week 0 validation work begins (see `docs/data-sources.md`):
-
-1. Replace each synthetic fixture with a real saved response from the live
-   page (using `curl -A 'belex-mcp/dev' '<url>' -o fixtures/.../name.html`).
-2. If the live shape differs from what the synthetic fixture assumed,
-   update the parser to match, then re-run tests.
-3. Commit fixture + parser change together so the test always exercises the
-   real shape.
+- **Do not commit saved copies of upstream pages.** The content of those pages
+  belongs to the Belgrade Stock Exchange and the National Bank of Serbia, and
+  their terms of use apply (see "Data sources and terms" in the
+  [README](../README.md#data-sources-and-terms)).
+- When a live page changes, update the matching fixture by hand so it mirrors
+  the new structure, with invented names and values.
+- Keep fixtures minimal: only the tables and labels the parser reads, plus
+  decoy tables where the parser depends on table position.
+- One fixture per parser code path.
+- Fixture files are not formatted by Prettier (see `.prettierignore`).
 
 ## Layout
 
 ```
 fixtures/
 ├── belex/
-│   ├── list_companies.html
-│   ├── company_profile_aerodrom.html
-│   ├── quote_aerodrom.html
-│   ├── historical_aerodrom.html
-│   ├── index_belex15.html
-│   ├── index_constituents_belex15.html
-│   └── market_summary.html
+│   ├── prime_listing.html               belex_list_companies (Prime Listing)
+│   ├── open_market.html                 belex_list_companies (Open Market)
+│   ├── mtp_listing.html                 belex_list_companies (MTP)
+│   ├── company_detail_exmp.html         belex_get_company_profile, belex_get_quote
+│   ├── historical_exmp.html             belex_get_historical_prices
+│   ├── index_belex15.html               belex_get_index
+│   ├── index_constituents_belex15.html  belex_get_index_constituents
+│   └── market_summary.html              belex_get_market_summary
 └── nbs/
-    ├── rates_today.xml
-    ├── rates_weekend_empty.xml
-    ├── reference_rate.html
-    └── inflation.html
+    ├── rates_middle_rate.html           nbs_list_currencies, nbs_get_exchange_rate
+    └── reference_rate.html              nbs_get_reference_rate
 ```
-
-## Conventions
-
-- Save HTML/XML verbatim, do not pretty-print.
-- Filename matches the parser function: `getQuote` → `quote_<symbol>.html`.
-- One fixture per parser code path. Add a second fixture if a branch (e.g.,
-  weekend-empty NBS XML) needs its own.
-- Fixture files are NOT formatted by Prettier (see `.prettierignore`).
