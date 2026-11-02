@@ -222,16 +222,9 @@ NBS reference (key policy) rate.
 
 ---
 
-### `nbs_get_inflation`
+## Known limitations
 
-Year-on-year and month-on-month CPI.
-
-**Input**
-
-| Field | Type | Required | Notes |
-|---|---|---|---|
-| `period` | `"latest" \| "YYYY-MM"` | no | Defaults to `latest`. |
-
-**Output** — `{ period, yoy_pct, mom_pct }`
-
-**Error codes** — `NOT_FOUND`, `UPSTREAM_DOWN`, `INVALID_INPUT`
+- **`nbs_get_inflation` is temporarily removed.** The server does not
+  register it: after the NBS website redesign there is no stable public
+  source for CPI data. The client stub stays in `src/clients/nbsClient.ts`;
+  the tool will be registered again once it returns real data.

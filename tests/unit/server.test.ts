@@ -1,13 +1,13 @@
 /**
- * Server-level smoke test: every tool documented in §3 of the project docs
- * is actually registered.
+ * Server-level smoke test: every tool documented in docs/tools.md is
+ * actually registered.
  */
 
 import { describe, expect, it } from 'vitest';
 import { TOOL_NAMES } from '../../src/server.js';
 
 describe('tool registration', () => {
-  it('registers all 12 v0.1 tools', () => {
+  it('registers all 11 working tools', () => {
     expect(TOOL_NAMES).toEqual(
       expect.arrayContaining([
         'belex_list_companies',
@@ -21,10 +21,13 @@ describe('tool registration', () => {
         'nbs_get_exchange_rate',
         'nbs_get_exchange_rate_series',
         'nbs_get_reference_rate',
-        'nbs_get_inflation',
       ]),
     );
-    expect(TOOL_NAMES).toHaveLength(12);
+    expect(TOOL_NAMES).toHaveLength(11);
+  });
+
+  it('does not register nbs_get_inflation while it has no working source', () => {
+    expect(TOOL_NAMES).not.toContain('nbs_get_inflation');
   });
 
   it('every tool name is namespaced (belex_ or nbs_)', () => {

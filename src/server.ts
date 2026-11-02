@@ -26,7 +26,9 @@ import * as nbsListCurrencies from './tools/nbs/listCurrencies.js';
 import * as nbsGetExchangeRate from './tools/nbs/getExchangeRate.js';
 import * as nbsGetExchangeRateSeries from './tools/nbs/getExchangeRateSeries.js';
 import * as nbsGetReferenceRate from './tools/nbs/getReferenceRate.js';
-import * as nbsGetInflation from './tools/nbs/getInflation.js';
+// `nbs_get_inflation` (./tools/nbs/getInflation.js) is intentionally not
+// registered: it has no working CPI source since the NBS site redesign.
+// Register it again once it returns real data.
 
 interface ToolModule {
   name: string;
@@ -52,7 +54,6 @@ const ALL_TOOLS: readonly ToolModule[] = [
   nbsGetExchangeRate as unknown as ToolModule,
   nbsGetExchangeRateSeries as unknown as ToolModule,
   nbsGetReferenceRate as unknown as ToolModule,
-  nbsGetInflation as unknown as ToolModule,
 ];
 
 /**

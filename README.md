@@ -12,7 +12,7 @@
 ## What is this?
 
 `belex-mcp` is a Node.js / TypeScript MCP server that exposes Belex quotes,
-indices, and NBS exchange rates / key macro indicators as standardized tools
+indices, NBS exchange rates and the NBS key policy rate as standardized tools
 that LLM clients (Claude Desktop, Cursor, custom agents) can call. Until now,
 asking an LLM about Serbian markets meant shipping custom scraping inside the
 agent or pretending the data didn't exist. This collapses that into one
@@ -58,9 +58,14 @@ RSD unless noted.
 | `nbs_get_exchange_rate` | Mid / buy / sell for a date |
 | `nbs_get_exchange_rate_series` | Daily mid-rates across a range |
 | `nbs_get_reference_rate` | NBS key policy rate |
-| `nbs_get_inflation` | YoY and MoM CPI |
 
 Full tool reference: [`docs/tools.md`](docs/tools.md).
+
+## Known limitations
+
+- `nbs_get_inflation` is temporarily removed. After the NBS website redesign
+  there is no stable public source for CPI data, so the tool is not
+  registered. It will come back once it returns real data.
 
 ## Examples
 
